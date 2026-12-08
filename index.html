@@ -41,7 +41,7 @@
   .kaart { background:var(--vlak); border:1px solid var(--lijn); border-radius:14px; padding:16px; box-shadow:var(--schaduw); }
   .kaart.geel { background:var(--geel); border-color:var(--geel); color:#111; }
   .kaart.geel .label, .kaart.geel .waarom { color:#4d4100; }
-  .rij { display:grid; gap:14px; }
+  .rij { display:grid; gap:14px; } .rij > * { min-width:0; }
   .k3 { grid-template-columns:repeat(3,1fr); } .k2 { grid-template-columns:1.25fr 1fr; } .k22 { grid-template-columns:1fr 1fr; }
   .getal { font-size:27px; font-weight:900; letter-spacing:-.02em; line-height:1.15; }
   .getal small { font-size:14px; color:var(--dof); font-weight:600; }
@@ -145,7 +145,7 @@
   @media (max-width:900px) { .app { grid-template-columns:1fr; } nav { position:sticky; top:0; z-index:500; height:auto; flex-direction:row; overflow:auto; gap:4px; padding:8px; border-right:none; border-bottom:1px solid var(--lijn); }
     nav .logo, nav .sub, nav .scheid { display:none; } nav button.m { white-space:nowrap; width:auto; margin:0; } nav .onderin { margin:0 0 0 6px; min-width:130px; }
     .k3,.k2,.k22,.loc,.mw { grid-template-columns:1fr; } .plan { grid-template-columns:1fr 1fr; } main { padding:14px 14px 60px; } #kaartvak { height:340px; } h1 { font-size:23px; }
-    #tv .tvg { grid-template-columns:1fr; } .telefoon { border-width:0; border-radius:16px; padding:6px 2px; box-shadow:none; background:none; } .dag { min-height:0; } }
+    .smal { display:none; } #tv .tvg { grid-template-columns:1fr; } .telefoon { border-width:0; border-radius:16px; padding:6px 2px; box-shadow:none; background:none; } .dag { min-height:0; } }
 </style>
 </head>
 <body>
@@ -211,7 +211,7 @@
   <h1>Personeel</h1>
   <p class="onder">Klik op een medewerker voor het volledige profiel.</p>
   <div class="rij k2">
-    <div class="kaart"><table id="ptabel"></table></div>
+    <div class="kaart" style="overflow:auto"><table id="ptabel"></table></div>
     <div class="kaart" id="profiel"></div>
   </div>
 </section>
@@ -371,7 +371,7 @@ function toon(naam) {
   $$('.scherm').forEach(s => s.classList.toggle('aan', s.id === naam));
   $$('nav button.m').forEach(b => b.classList.toggle('actief', b.dataset.s === naam));
   if (naam === 'locaties') startKaart();
-  history.replaceState(null, '', location.pathname + location.search + '#' + naam);
+  history.replaceState(null, '', location.pathname + location.search + '#/' + naam);
   window.scrollTo(0, 0);
 }
 $$('nav button.m').forEach(b => b.onclick = () => toon(b.dataset.s));
@@ -512,7 +512,7 @@ const mensen = [
 let gekozenMens = 0;
 function tekenPersoneel(wie) {
   gekozenMens = wie;
-  $('#ptabel').innerHTML = '<tr><th>Naam</th><th>Functie</th><th class="r">Donateurs</th><th class="r">Gem.</th></tr>' + mensen.map((m, i) => `<tr class="klik ${i === wie ? 'gekozen' : ''}" data-i="${i}"><td><span class="naam">${av(m.n)}${m.n}</span></td><td>${m.f}</td><td class="r">${m.don}</td><td class="r">${komma(m.gem, 2)}</td></tr>`).join('');
+  $('#ptabel').innerHTML = '<tr><th>Naam</th><th class="smal">Functie</th><th class="r">Donateurs</th><th class="r">Gem.</th></tr>' + mensen.map((m, i) => `<tr class="klik ${i === wie ? 'gekozen' : ''}" data-i="${i}"><td><span class="naam">${av(m.n)}${m.n}</span></td><td class="smal">${m.f}</td><td class="r">${m.don}</td><td class="r">${komma(m.gem, 2)}</td></tr>`).join('');
   $$('#ptabel .klik').forEach(r => r.onclick = () => tekenPersoneel(+r.dataset.i));
   const m = mensen[wie], daalt = m.trend[7] < m.trend[0];
   const stappen = ['Nummers geworven','Bereikt','Sollicitatie ingepland','Verschenen','Aangenomen','Gestart','Nog actief'];
@@ -659,7 +659,7 @@ podium('#battle', [['Team Geel', 96], ['Team Zwart', 88], ['Team Wit', 71]]);
 let begin = new URLSearchParams(location.search).get('thema');
 if (!begin) { try { begin = localStorage.getItem('lwd-thema'); } catch (e) {} }
 thema(begin === 'licht' ? 'licht' : 'donker');
-toon(location.hash.slice(1) || 'dashboard');
+toon(location.hash.replace(/^#\/?/, '') || 'dashboard');
 </script>
 </body>
 </html>
