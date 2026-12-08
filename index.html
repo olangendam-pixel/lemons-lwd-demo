@@ -120,6 +120,19 @@
   .som { font-size:36px; font-weight:900; color:var(--nadruk); letter-spacing:-.02em; line-height:1.1; }
   .mijl { display:flex; gap:6px; margin-top:10px; } .mijl div { flex:1; text-align:center; padding:10px 4px; border-radius:9px; background:var(--vlak2); font-weight:800; font-size:12px; color:var(--dof); }
   .mijl div.af { background:var(--geel); color:var(--inkt); } .mijl div.nu { outline:2px solid var(--geel); color:var(--tekst); }
+  .tabs { display:flex; gap:2px; border-bottom:1px solid var(--lijn); margin:0 0 16px; overflow:auto; }
+  .tabs button { padding:8px 12px; font-weight:700; color:var(--dof); border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+  .tabs button.aan { color:var(--tekst); border-bottom-color:var(--geel); }
+  .paneel { display:none; } .paneel.aan { display:block; animation:in .2s; }
+  .kies { display:flex; gap:6px; flex-wrap:wrap; } .kies button { font-size:12px; font-weight:700; padding:4px 11px; border-radius:99px; background:var(--vlak2); } .kies button.aan { background:var(--geel); color:var(--inkt); }
+  details.stil { margin-top:10px; } details.stil summary { cursor:pointer; color:var(--dof); font-size:12px; font-weight:700; } details.stil p { font-size:13px; padding:6px 0; border-bottom:1px solid var(--lijn); } details.stil p:last-child { border-bottom:none; }
+  .smalkaart { max-width:760px; }
+  .tl { border-left:2px solid var(--lijn); margin:10px 0 0 6px; padding-left:14px; } .tl p { position:relative; padding:5px 0; } .tl p::before { content:""; position:absolute; left:-20px; top:11px; width:10px; height:10px; border-radius:50%; background:var(--geel); } .tl small { display:block; color:var(--dof); }
+  .gesprek { padding:10px 0; border-bottom:1px solid var(--lijn); cursor:pointer; } .gesprek:last-child { border-bottom:none; } .gesprek.gekozen .bn, .gesprek:hover .bn { color:var(--nadruk); }
+  .poster { background:hsl(220 19% 13%); color:#fff; border-radius:10px; padding:28px 24px; aspect-ratio:4/5; max-width:320px; display:flex; flex-direction:column; }
+  .poster img { height:22px; width:auto; align-self:flex-start; } .poster .pg { font-size:110px; font-weight:900; color:#f7d711; line-height:1; margin-top:auto; font-variation-settings:"wdth" 115; } .poster .pt { font-size:24px; font-weight:800; font-variation-settings:"wdth" 115; } .poster .po { color:#a9afc3; margin-top:4px; }
+  label.vinkje { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--lijn); cursor:pointer; } label.vinkje input { width:18px; height:18px; accent-color:#e0b800; margin-top:2px; flex:none; }
+  .ja { color:var(--t-groen); font-weight:800; } .nee2 { color:var(--dof); }
   .grafiek { width:100%; height:auto; display:block; }
   .scherm { display:none; } .scherm.aan { display:block; animation:in .25s; }
   @keyframes in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
@@ -132,6 +145,7 @@
   [data-thema=donker] .telefoon { border-color:#333; }
   .telefoon .kaart { box-shadow:none; padding:13px; margin-top:10px; border-radius:13px; }
   .sterkies button { font-size:26px; color:var(--lijn); padding:0 2px; } .sterkies button.aan { color:#e0b800; }
+  select.klein { width:auto; margin:0; padding:4px 8px; font-size:12px; }
   select, textarea { width:100%; background:var(--vlak2); border:1px solid var(--lijn); border-radius:9px; padding:8px 10px; margin-top:6px; }
   textarea { min-height:66px; resize:vertical; }
   .punt { display:flex; gap:10px; padding:9px 0; border-bottom:1px solid var(--lijn); } .punt:last-child { border-bottom:none; }
@@ -169,6 +183,7 @@
   <button class="m" data-s="targets">Targets</button>
   <div class="scheid"></div>
   <button class="m" data-s="medewerker">Medewerker</button>
+  <button class="m" data-s="beheer">Beheer</button>
   <div class="onderin"><div class="thema"><button data-t="donker">Donker</button><button data-t="licht">Licht</button></div></div>
 </nav>
 <main>
@@ -179,10 +194,14 @@
   <img class="woordmerk" alt="Lemons">
   <h1>Goedemorgen Douwe</h1>
   <p class="onder">Maandag 14 december 2026 · vandaag staan er <b id="open">0</b> taken open. Gisteravond om 22:00 klaargezet.</p>
+  <div class="tabs"><button class="aan">Vandaag</button><button class="">Cijfers</button><button class="">Weekrapport</button></div>
+  <div class="paneel aan">
   <div class="rij k2">
     <div class="kaart">
       <h2>To-do van vandaag</h2>
       <div id="taken"></div>
+      <details class="stil"><summary>Terugkerende taken (4)</summary>
+        <p><b>Weekresultaten analyseren</b> · elke maandag</p><p><b>Planning controleren</b> · elke zondag na 20:00</p><p><b>Bellijst afwerken</b> · elke maandag en donderdag</p><p><b>Evaluatiegesprek</b> · 30 dagen na de eerste werkdag</p></details>
     </div>
     <div class="rij" style="align-content:start">
       <div class="rij k22">
@@ -191,7 +210,6 @@
         <div class="kaart"><div class="label">Gemiddelde per werfdag</div><div class="getal">5,2</div><div class="min">-0,2 t.o.v. vorige week</div></div>
         <div class="kaart"><div class="label">Starters komende 7 dagen</div><div class="getal">4</div><div class="waarom">2 nog niet bevestigd</div></div>
       </div>
-      <div class="kaart"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Donateurs per week</h2><span class="waarom">stippellijn = target 200</span></div><div id="weekgrafiek"></div></div>
       <div class="kaart"><div class="label">Weektarget donateurs</div><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="getal">142 <small>van 200</small></div><span class="chip normaal">verwacht 186</span></div><div class="balk"><i style="width:71%"></i></div></div>
       <div class="rij k22">
         <div class="kaart"><div class="label">Recruitment</div><div class="getal">64 <small>van 90</small></div><div class="balk"><i style="width:71%;background:var(--blauw)"></i></div><div class="min" style="margin-top:6px">loopt achter</div></div>
@@ -199,7 +217,9 @@
       </div>
     </div>
   </div>
-  <div class="rij k2" style="margin-top:14px">
+  </div>
+  <div class="paneel">
+  <div class="rij k2">
     <div class="kaart">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Road to #1 · stand tussen de vestigingen</h2>
         <div class="thema" id="standkeuze" style="min-width:190px"><button data-k="week" class="aan">Per week</button><button data-k="dag">Per werfdag</button></div></div>
@@ -207,10 +227,27 @@
       <div class="melding let" id="standuitleg"></div>
       <p class="waarom">Bron: de spreadsheets van de vestigingen, bijgewerkt zondag 22:00. Alleen weken die te vergelijken zijn.</p>
     </div>
+    <div class="rij" style="align-content:start">
+      <div class="kaart"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Donateurs per week</h2><span class="waarom">stippellijn = target 200</span></div><div id="weekgrafiek"></div></div>
     <div class="kaart">
       <h2>Beste locaties van 2026</h2>
       <p class="waarom">Donateurs per werver per dag. Klik voor het dossier.</p>
       <div id="toploc" style="margin-top:4px"></div>
+    </div>
+    </div>
+  </div>
+  </div>
+  <div class="paneel">
+    <div class="kaart smalkaart">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>Weekrapport · week 50</h2><span class="waarom">Elke zondag om 20:30 in je mail en hier</span></div>
+      <div class="rij" style="grid-template-columns:repeat(4,1fr);margin:8px 0 4px"><div><div class="label">Donateurs</div><div class="getal">124</div><div class="min">target 200</div></div><div><div class="label">Per werfdag</div><div class="getal">5,4</div><div class="plus">+0,3</div></div><div><div class="label">Werfdagen</div><div class="getal">23 <small>van 26</small></div></div><div><div class="label">Starters</div><div class="getal">2</div></div></div>
+      <div class="kop3">Wat viel op</div>
+      <p style="margin-top:5px">Drie afmeldingen, geen daarvan vervangen. Dat kostte ongeveer 16 donateurs.</p>
+      <p style="margin-top:5px">Thomas zette zaterdag een nieuw dagrecord: 12 donateurs.</p>
+      <p style="margin-top:5px">Het gemiddelde van Jesse loopt al vier weken terug.</p>
+      <div class="kop3">Voor komende week</div>
+      <p style="margin-top:5px">Drie locaties voor zaterdag regelen. Zes sollicitanten nabellen. Coaching met Jesse plannen.</p>
+      <div class="knoppen" style="margin-top:14px"><button class="knop stil klein">Download als pdf</button><button class="knop stil klein">Eerdere weken</button></div>
     </div>
   </div>
 </section>
@@ -218,6 +255,7 @@
 <!-- LOCATIES -->
 <section class="scherm" id="locaties">
   <h1>Locaties</h1>
+  <div class="kies" id="soort" style="margin-top:10px"><button class="aan" data-f="">Alle</button><button data-f="Supermarkt">Supermarkten</button><button data-f="Winkelcentrum">Winkelcentra</button><button data-f="Dierenwinkel">Dierenwinkels</button><button data-f="Warenhuis">Warenhuizen</button><button data-f="Overig">Overig</button></div>
   <div class="legenda">
     <span><i class="stip" style="background:var(--groen)"></i>Toestemming</span><span><i class="stip" style="background:var(--oranje)"></i>Aanvraag loopt</span><span><i class="stip" style="background:var(--rood)"></i>Geweigerd</span><span><i class="stip" style="background:#888"></i>Nooit benaderd</span><span><i class="stip" style="background:var(--blauw)"></i>Ingepland</span><span><i class="stip" style="background:var(--paars)"></i>Wacht op bezoekregel</span>
   </div>
@@ -231,9 +269,19 @@
 <section class="scherm" id="personeel">
   <h1>Personeel</h1>
   <p class="onder">Klik op een medewerker voor het volledige profiel.</p>
+  <div class="tabs"><button class="aan">Team</button><button class="">Vergelijken</button></div>
+  <div class="paneel aan">
   <div class="rij k2">
     <div class="kaart" style="overflow:auto"><table id="ptabel"></table></div>
     <div class="kaart" id="profiel"></div>
+  </div>
+  </div>
+  <div class="paneel">
+    <div class="kaart smalkaart">
+      <div class="rij k22"><select id="vgA"></select><select id="vgB"></select></div>
+      <div style="overflow:auto"><table id="vgTabel" style="margin-top:12px"></table></div>
+      <p class="waarom" style="margin-top:10px">Een gemiddelde telt pas mee vanaf 10 werkdagen. Wat ontbreekt tonen we als onbekend, niet als nul.</p>
+    </div>
   </div>
 </section>
 
@@ -258,7 +306,9 @@
 
 <!-- WHATSAPP -->
 <section class="scherm" id="whatsapp">
-  <h1>WhatsApp · zondagproces</h1>
+  <h1>WhatsApp</h1>
+  <div class="tabs"><button class="aan">Zondagproces</button><button class="">Inbox</button><button class="">Sjablonen</button></div>
+  <div class="paneel aan">
   <p class="onder">Medewerkers appen in hun eigen woorden. De app leest het bericht, vraagt om bevestiging en zet het pas daarna in de planning.</p>
   <div class="rij k2">
     <div>
@@ -277,11 +327,24 @@
       <div class="kaart" id="verwerkt"></div>
     </div>
   </div>
+  </div>
+  <div class="paneel">
+    <div class="rij k2">
+      <div class="kaart" id="inbox"></div>
+      <div class="kaart" id="draad"></div>
+    </div>
+  </div>
+  <div class="paneel">
+    <div class="kaart" style="overflow:auto"><table id="sjablonen"></table></div>
+    <p class="waarom" style="margin-top:10px">Per bericht kies je of de app het zelf verstuurt, eerst om goedkeuring vraagt, of dat je het zelf doet.</p>
+  </div>
 </section>
 
 <!-- PLANNING -->
 <section class="scherm" id="planning">
   <h1>Weekplanning</h1>
+  <div class="tabs"><button class="aan">Week</button><button class="">Vervoer</button><button class="">Gepland en gedaan</button></div>
+  <div class="paneel aan">
   <p class="onder">Week 51 · sleep een medewerker naar een andere dag, of tik eerst op de naam en dan op de dag.</p>
   <div class="plan" id="plan"></div>
   <div class="legenda"><span><i class="stip" style="background:var(--geel)"></i>Werven</span><span><i class="stip" style="background:var(--blauw)"></i>Recruiten</span><span><i class="stip" style="background:var(--groen)"></i>Nieuwe starter</span></div>
@@ -289,15 +352,37 @@
     <div class="kaart"><h2>Automatische controles</h2><div id="controles"></div></div>
     <div class="kaart"><h2>Prognose voor deze week</h2><div class="som" id="prognose"></div><p class="waarom">Verwachte donateurs voor alle 30 medewerkers, uit het gemiddelde per medewerker en de geplande werfdagen. Je ziet hier zes van hen. Verandert mee als je iemand verplaatst.</p><div class="balk"><i id="prognosebalk"></i></div><p class="waarom" style="margin-top:6px">Weektarget 200</p></div>
   </div>
+  </div>
+  <div class="paneel">
+    <p class="onder">Zaterdag 19 december · de app verdeelt de auto's en rekent de vertrektijd uit.</p>
+    <div class="rij k22">
+      <div class="kaart"><div class="label">Auto 1 · vertrek 08:45 vanaf kantoor</div><h2 style="margin-top:4px">Bouwmarkt Burgum</h2><p><b>Benthe</b> rijdt · Thomas en Lisa rijden mee</p><p class="waarom">17 min rijden · 2 stoelen vrij</p></div>
+      <div class="kaart"><div class="label">Auto 2 · vertrek 08:30 vanaf kantoor</div><h2 style="margin-top:4px">Albert Heijn Drachten</h2><p><b>Jesse</b> rijdt · Sanne rijdt mee</p><p class="waarom">26 min rijden · 3 stoelen vrij</p></div>
+    </div>
+    <div class="melding ok">Iedereen die zaterdag werkt heeft een plek. De vertrektijden staan in de app van de medewerkers.</div>
+  </div>
+  <div class="paneel">
+    <p class="onder">Week 50 · wat er gepland stond en wat er echt gebeurde.</p>
+    <div class="kaart smalkaart" style="overflow:auto"><table><tr><th>Dag</th><th class="r">Gepland</th><th class="r">Gekomen</th><th class="r">Verwacht</th><th class="r">Donateurs</th></tr>
+      <tr><td>Dinsdag</td><td class="r">4</td><td class="r">4</td><td class="r">20</td><td class="r"><b>21</b></td></tr>
+      <tr><td>Woensdag</td><td class="r">4</td><td class="r">3</td><td class="r">20</td><td class="r"><b>14</b></td></tr>
+      <tr><td>Donderdag</td><td class="r">3</td><td class="r">3</td><td class="r">15</td><td class="r"><b>16</b></td></tr>
+      <tr><td>Vrijdag</td><td class="r">5</td><td class="r">4</td><td class="r">25</td><td class="r"><b>22</b></td></tr>
+      <tr><td>Zaterdag</td><td class="r">10</td><td class="r">9</td><td class="r">52</td><td class="r"><b>51</b></td></tr>
+      <tr><td><b>Week 50</b></td><td class="r"><b>26</b></td><td class="r"><b>23</b></td><td class="r"><b>132</b></td><td class="r"><b>124</b></td></tr></table>
+      <div class="melding let"><b>Drie afmeldingen, geen vervangen.</b> De cijfers komen vanzelf in de dossiers van de medewerkers en de winkels.</div>
+    </div>
+  </div>
 </section>
 
 <!-- RANKINGS -->
 <section class="scherm" id="rankings">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>Rankings en challenges</h1><button class="knop" id="tvknop">Tv-stand voor kantoor</button></div>
-  <p class="onder">Deze week</p>
+  <div class="tabs"><button class="aan">Ranglijst</button><button class="">Challenges en beloningen</button><button class="">Activiteiten</button><button class="">Posters</button></div>
+  <div class="paneel aan">
   <div class="rij k3">
-    <div class="kaart"><h2>Sales</h2><div id="sales"></div></div>
-    <div class="kaart"><h2>Recruitment</h2><div id="recr"></div></div>
+    <div class="kaart"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Sales</h2><select class="klein" id="periode"><option value="week">Deze week</option><option value="maand">Deze maand</option><option value="kwartaal">Dit kwartaal</option><option value="jaar">Dit jaar</option></select></div><div id="sales" style="margin-top:6px"></div></div>
+    <div class="kaart"><h2>Recruitment · deze week</h2><div id="recr"></div></div>
     <div class="kaart"><h2>December Sales Battle</h2><p class="waarom">Nog 4 dagen · 12 deelnemers · prijzenpot € 250</p><div id="battle" style="margin-top:6px"></div></div>
   </div>
   <div class="rij k2" style="margin-top:14px">
@@ -311,11 +396,42 @@
       <div class="melding ok" style="margin-top:12px"><b>Nieuw dagrecord.</b> Thomas haalde zaterdag 12 donateurs. Het felicitatiebericht staat klaar ter goedkeuring.</div>
     </div>
   </div>
+  </div>
+  <div class="paneel">
+    <div class="rij k22">
+      <div class="kaart" style="overflow:auto"><h2>Challenges</h2><table><tr><th>Challenge</th><th>Periode</th><th class="r">Stand</th></tr>
+        <tr><td><b>December Sales Battle</b></td><td>1 t/m 18 december</td><td class="r"><span class="chip normaal">loopt</span></td></tr>
+        <tr><td><b>Recruit Race</b></td><td>januari</td><td class="r"><span class="chip">gepland</span></td></tr>
+        <tr><td><b>Novemberchallenge</b></td><td>november</td><td class="r"><span class="chip laag">winnaar Benthe</span></td></tr></table></div>
+      <div class="kaart" style="overflow:auto"><h2>Beloningen</h2><table><tr><th>Wie</th><th>Waarvoor</th><th class="r">Stand</th></tr>
+        <tr><td><b>Thomas</b></td><td>Dagrecord · bioscoopbon</td><td class="r"><span class="chip normaal">staat klaar</span></td></tr>
+        <tr><td><b>Benthe</b></td><td>Club 500 · diner voor twee</td><td class="r"><span class="chip laag">uitgereikt</span></td></tr>
+        <tr><td><b>Winnend team</b></td><td>Sales Battle · € 250</td><td class="r"><span class="chip">na 18 december</span></td></tr></table></div>
+    </div>
+  </div>
+  <div class="paneel">
+    <div class="kaart smalkaart" style="overflow:auto"><table><tr><th>Wanneer</th><th>Activiteit</th><th class="r">Deelnemers</th><th class="r">Kosten</th><th class="r">Cijfer</th></tr>
+      <tr><td>28 november</td><td><b>Bowlen</b></td><td class="r">18</td><td class="r">€ 240</td><td class="r">4,6</td></tr>
+      <tr><td>19 december</td><td><b>Kerstborrel</b></td><td class="r">22 aangemeld</td><td class="r">budget € 300</td><td class="r nee2">volgt</td></tr>
+      <tr><td>Januari</td><td class="nee2">Nog niets gepland</td><td></td><td></td><td></td></tr></table>
+      <div class="melding let">Voor januari staat er nog niets. Dit staat ook op de to-do van vandaag.</div>
+    </div>
+  </div>
+  <div class="paneel">
+    <div class="rij" style="grid-template-columns:auto 1fr;align-items:start">
+      <div class="poster"><img class="woordmerk" alt="Lemons" style="margin:0"><div class="pg" id="pGetal">12</div><div class="pt" id="pTitel">Nieuw dagrecord</div><div class="po" id="pOnder">Thomas · zaterdag 12 december</div></div>
+      <div class="kaart"><h2>Poster maken</h2><p class="waarom">De app vult de poster zelf met het cijfer en de naam. Klaar voor de groepsapp of de tv.</p>
+        <div class="kies" id="pKies" style="margin:10px 0"><button class="aan" data-g="12" data-t="Nieuw dagrecord" data-o="Thomas · zaterdag 12 december">Dagrecord</button><button data-g="38" data-t="Werver van de week" data-o="Thomas · week 51">Werver van de week</button><button data-g="500" data-t="Club 500" data-o="Benthe · 548 donateurs">Club 500</button></div>
+        <div class="knoppen"><button class="knop klein">Download</button><button class="knop stil klein">Zet op de tv</button></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- TARGETS -->
 <section class="scherm" id="targets">
   <h1>Targets en Road to #1</h1>
+  <div class="tabs"><button class="aan">Rekenhulp</button><button class="">Scenario's</button><button class="">Alle targets</button></div>
+  <div class="paneel aan">
   <p class="onder">Schuif met het doel en zie wat er nodig is.</p>
   <div class="rij k22">
     <div class="kaart">
@@ -335,6 +451,22 @@
       <p class="waarom" style="margin-top:8px">Donateurs per week. Nu op 142, de volgende mijlpaal is 150.</p>
     </div>
   </div>
+  </div>
+  <div class="paneel">
+    <p class="onder">Vink aan wat je wilt veranderen en zie wat het over twaalf weken oplevert.</p>
+    <div class="rij k22">
+      <div class="kaart" id="scen">
+        <label class="vinkje"><input type="checkbox" data-s="recr"><span><b>Meer recruitment</b><span class="waarom" style="display:block">5 wervers erbij, elk 2 werfdagen per week</span></span></label>
+        <label class="vinkje"><input type="checkbox" data-s="gem"><span><b>Hoger gemiddelde</b><span class="waarom" style="display:block">Van 5,2 naar 5,8 per werfdag door coaching</span></span></label>
+        <label class="vinkje"><input type="checkbox" data-s="dag"><span><b>Meer werkdagen</b><span class="waarom" style="display:block">Iedereen een kwart meer werfdagen</span></span></label>
+        <label class="vinkje" style="border-bottom:none"><input type="checkbox" data-s="uit"><span><b>Minder uitstroom</b><span class="waarom" style="display:block">Behoud van starters van 80% naar 90%</span></span></label>
+      </div>
+      <div class="kaart"><div class="label">Donateurs per week over 12 weken</div><div class="som" id="scGetal"></div><div class="balk"><i id="scBalk"></i></div><p class="waarom" style="margin-top:6px">Weektarget 200</p><div class="melding let" id="scTekst"></div></div>
+    </div>
+  </div>
+  <div class="paneel">
+    <div class="kaart smalkaart" style="overflow:auto"><table id="alletargets"></table></div>
+  </div>
 </section>
 
 <!-- MEDEWERKER -->
@@ -353,6 +485,37 @@
       <div id="ervaringklaar"></div>
     </div>
     <div class="telefoon" id="telefoon"></div>
+  </div>
+</section>
+
+<!-- BEHEER -->
+<section class="scherm" id="beheer">
+  <h1>Beheer</h1>
+  <div class="tabs"><button class="aan">Rollen en rechten</button><button>Koppelingen</button><button>Logboek</button></div>
+  <div class="paneel aan">
+    <div class="kaart" style="overflow:auto"><table id="rechten"></table></div>
+    <p class="waarom" style="margin-top:10px">Iedereen logt in met een eigen account. De precieze indeling leggen we samen vast bij de start.</p>
+  </div>
+  <div class="paneel">
+    <div class="kaart" style="overflow:auto"><table><tr><th>Koppeling</th><th>Wat</th><th>Laatst bijgewerkt</th><th class="r">Stand</th></tr>
+      <tr><td><b>Spreadsheet Sales LWD</b></td><td>lezen en terugschrijven</td><td>vandaag 06:00</td><td class="r"><span class="chip laag">goed</span></td></tr>
+      <tr><td><b>Spreadsheet Recruitment LWD</b></td><td>lezen en terugschrijven</td><td>vandaag 06:00</td><td class="r"><span class="chip laag">goed</span></td></tr>
+      <tr><td><b>Locaties, alle vestigingen</b></td><td>alleen lezen</td><td>zondag 22:00</td><td class="r"><span class="chip normaal">2 rijen overgeslagen</span></td></tr>
+      <tr><td><b>WhatsApp</b></td><td>versturen en ontvangen</td><td>nu</td><td class="r"><span class="chip laag">verbonden</span></td></tr>
+      <tr><td><b>E-mail</b></td><td>bevestigingen en locatieaanvragen</td><td>nu</td><td class="r"><span class="chip laag">verbonden</span></td></tr>
+      <tr><td><b>Google Maps</b></td><td>openingstijden, telefoon, reistijd</td><td>vandaag 06:00</td><td class="r"><span class="chip laag">verbonden</span></td></tr></table>
+      <details class="stil"><summary>Bekijk de 2 overgeslagen rijen</summary><p>Rij 214 · winkel zonder adres · tabblad Groningen</p><p>Rij 388 · datum niet leesbaar ("zat 3e") · tabblad Leeuwarden</p></details>
+    </div>
+  </div>
+  <div class="paneel">
+    <div class="kaart" style="overflow:auto"><table><tr><th>Wanneer</th><th>Wie</th><th>Wat</th></tr>
+      <tr><td>vandaag 09:12</td><td>Douwe</td><td>Planning: Jesse van zaterdag naar vrijdag</td></tr>
+      <tr><td>vandaag 06:00</td><td>App</td><td>Spreadsheets ingelezen, 3 nieuwe bezoeken</td></tr>
+      <tr><td>gisteren 22:00</td><td>App</td><td>To-do voor maandag klaargezet, 8 taken</td></tr>
+      <tr><td>gisteren 20:05</td><td>App</td><td>Conceptplanning week 51 klaargezet</td></tr>
+      <tr><td>13 december</td><td>Benthe</td><td>Notitie toegevoegd bij Sanne</td></tr>
+      <tr><td>12 december</td><td>Douwe</td><td>Weektarget donateurs van 180 naar 200</td></tr>
+      <tr><td>12 december</td><td>Christiaan</td><td>Kandidaat Ruben toegevoegd</td></tr></table></div>
   </div>
 </section>
 
@@ -395,7 +558,7 @@ function toon(naam) {
   if (!document.getElementById(naam) || !document.getElementById(naam).classList.contains('scherm')) naam = 'dashboard';
   $$('.scherm').forEach(s => s.classList.toggle('aan', s.id === naam));
   $$('nav button.m').forEach(b => b.classList.toggle('actief', b.dataset.s === naam));
-  if (naam === 'locaties') startKaart();
+  if (naam === 'locaties') { startKaart(); filterKaart(); }
   history.replaceState(null, '', location.pathname + location.search + '#/' + naam);
   window.scrollTo(0, 0);
 }
@@ -460,6 +623,10 @@ const winkels = [
   { id:9, naam:'Albert Heijn Joure', type:'Supermarkt', ll:[52.9670,5.8000], status:'groen', contact:'Sietse, filiaalmanager', afspraak:'Eén werver binnen', gem:5.5, sterren:4,
     bezoeken:[['2026-03-28','Leeuwarden',1,6],['2026-08-15','Leeuwarden',1,5]], tips:[['Mila','Kleine ingang, één werver is genoeg.']] },
   { id:10, naam:'Jumbo Bolsward', type:'Supermarkt', ll:[53.0630,5.5270], status:'grijs', contact:'Onbekend', afspraak:'Nog nooit benaderd', gem:null, sterren:0, bezoeken:[], tips:[] },
+  { id:11, naam:'Winkelcentrum Zaailand', type:'Winkelcentrum', ll:[53.1995,5.7915], status:'groen', contact:'Karin, centrummanager', afspraak:'Vaste plek bij de roltrap, twee wervers', gem:6.4, sterren:4,
+    bezoeken:[['2026-05-16','Leeuwarden',2,13],['2026-09-12','Leeuwarden',2,13]], tips:[['Benthe','Overdekt, dus ook goed bij regen. Zaterdagmiddag het drukst.']] },
+  { id:12, naam:'Dierenwinkel Sneek', type:'Dierenwinkel', ll:[53.0290,5.6520], status:'grijs', contact:'Onbekend', afspraak:'Nog nooit benaderd', gem:null, sterren:0, bezoeken:[], tips:[] },
+  { id:13, naam:'Warenhuis Heerenveen', type:'Warenhuis', ll:[52.9590,5.9180], status:'oranje', contact:'Joyce, vestigingsmanager', afspraak:'Overlegt met het hoofdkantoor', gem:null, sterren:0, bezoeken:[], tips:[] },
 ];
 // Bezoekregel supermarkten: maximaal 4 per jaar, 1 per kwartaal, minimaal 90 dagen ertussen, alle vestigingen samen.
 function volgendeDatum(w) {
@@ -477,6 +644,11 @@ function volgendeDatum(w) {
   return { datum: d, reden };
 }
 let kaart, gekozen = null;
+let soort = '';
+const past = w => !soort || (soort === 'Overig' ? !['Supermarkt','Winkelcentrum','Dierenwinkel','Warenhuis'].includes(w.type) : w.type === soort);
+function filterKaart() { winkels.forEach(w => { if (w.stip && kaart) past(w) ? w.stip.addTo(kaart) : w.stip.remove(); }); }
+$$('#soort button').forEach(b => b.onclick = () => { soort = b.dataset.f; $$('#soort button').forEach(x => x.classList.toggle('aan', x === b)); gekozen = null; filterKaart(); tekenZij(); });
+const reistijd = w => { const dx = (w.ll[1] - 5.7999) * 67, dy = (w.ll[0] - 53.2012) * 111; return Math.max(5, Math.round(Math.hypot(dx, dy) * 1.25)); };
 function startKaart() {
   tekenZij();
   if (kaart) { setTimeout(() => kaart.invalidateSize(), 60); return; }
@@ -497,9 +669,9 @@ function kies(id) {
 function tekenZij() {
   const z = $('#zijpaneel');
   if (!gekozen) {
-    const lijst = winkels.filter(w => ['groen','grijs','oranje'].includes(w.status)).map(w => ({ w, v: volgendeDatum(w) })).filter(x => x.v.datum <= new Date(2026, 11, 31)).sort((a, b) => (b.w.gem || 0) - (a.w.gem || 0));
+    const lijst = winkels.filter(w => ['groen','grijs','oranje'].includes(w.status) && past(w)).map(w => ({ w, v: volgendeDatum(w) })).filter(x => x.v.datum <= new Date(2026, 11, 31)).sort((a, b) => (b.w.gem || 0) - (a.w.gem || 0));
     z.innerHTML = `<h2>Bellijst voor maandag</h2><p class="waarom">Winkels die volgens de bezoekregel weer mogen, beste scores bovenaan. Klik voor het dossier.</p>` +
-      lijst.map(({ w }) => `<div class="bel" data-id="${w.id}"><div style="display:flex;justify-content:space-between;gap:8px"><span class="bn">${w.naam}</span><span class="chip ${w.gem ? (w.gem >= 6 ? 'laag' : 'normaal') : ''}">${w.gem ? (w.gem >= 6 ? 'hoge prioriteit' : 'gemiddeld') : 'nieuw'}</span></div><div class="waarom">${w.contact} · ${w.gem ? 'gem. ' + komma(w.gem) + ' per werver' : 'nog geen cijfers'} · ${w.bezoeken.length ? 'laatst ' + nl(new Date(w.bezoeken[w.bezoeken.length - 1][0])) : 'nooit bezocht'}</div></div>`).join('');
+      lijst.map(({ w }) => `<div class="bel" data-id="${w.id}"><div style="display:flex;justify-content:space-between;gap:8px"><span class="bn">${w.naam}</span><span class="chip ${w.gem ? (w.gem >= 6 ? 'laag' : 'normaal') : ''}">${w.gem ? (w.gem >= 6 ? 'hoge prioriteit' : 'gemiddeld') : 'nieuw'}</span></div><div class="waarom">${w.contact} · ${w.gem ? 'gem. ' + komma(w.gem) + ' per werver' : 'nog geen cijfers'} · ${w.bezoeken.length ? 'laatst ' + nl(new Date(w.bezoeken[w.bezoeken.length - 1][0])) : 'nooit bezocht'}</div></div>`).join('') + (lijst.length ? '' : '<p class="waarom" style="margin-top:12px">Van deze soort staat er nu niets op de bellijst. Klik op een stip op de kaart voor het dossier.</p>');
     $$('#zijpaneel .bel').forEach(b => b.onclick = () => kies(+b.dataset.id));
     return;
   }
@@ -509,7 +681,7 @@ function tekenZij() {
     <h2 style="margin-top:12px;font-size:19px">${w.naam}</h2><span class="chip">${w.type}</span> <span class="ster">${'★'.repeat(w.sterren)}</span>
     <div class="melding ${w.status === 'rood' ? 'nee' : mag ? 'ok' : 'let'}">${w.status === 'rood' ? 'Geen toestemming. Niet opnieuw bellen.' : mag ? '<b>Mag weer bezocht worden.</b> ' + v.reden + '.' : '<b>Mag weer vanaf ' + nl(v.datum) + '.</b> ' + v.reden + '. Bellen om te reserveren mag wel.'}</div>
     ${w.type === 'Supermarkt' && w.status !== 'rood' ? `<div class="label">Bezoeken in 2026, alle vestigingen samen</div><div class="quota">${[0, 1, 2, 3].map(i => `<i class="${i < ditJaar ? 'vol' : ''}"></i>`).join('')}<span class="waarom" style="margin-left:6px">${ditJaar} van 4</span></div>` : ''}
-    <dl class="dossier"><dt>Contactpersoon</dt><dd>${w.contact}</dd><dt>Afspraak</dt><dd>${w.afspraak}</dd></dl>
+    <dl class="dossier"><dt>Contactpersoon</dt><dd>${w.contact}</dd><dt>Afspraak</dt><dd>${w.afspraak}</dd><dt>Van Google Maps</dt><dd>Open tot ${w.type === 'Supermarkt' ? ['21:00', '22:00', '20:00'][w.id % 3] : '18:00'} · 058 555 01 ${10 + w.id} · ${reistijd(w)} min rijden vanaf kantoor</dd></dl>
     ${w.tips.length ? `<div class="kop3">Ervaringen van wervers</div>${w.tips.map(t => `<p style="margin-top:5px"><b>${t[0]}:</b> ${t[1]}</p>`).join('')}` : ''}
     ${w.bezoeken.length ? `<div class="kop3">Bezoeken · ${tot} donateurs · gem. ${komma(w.gem)} per werver</div><table><tr><th>Datum</th><th>Vestiging</th><th class="r">Wervers</th><th class="r">Donateurs</th></tr>${w.bezoeken.map(b => `<tr><td>${nl(new Date(b[0]))}</td><td>${b[1]}</td><td class="r">${b[2]}</td><td class="r">${b[3]}</td></tr>`).join('')}</table>` : ''}
     <div class="kop3">Uitkomst van het gesprek</div><div class="knoppen" id="uitkomst" style="margin-top:6px"><button class="knop klein">Akkoord</button><button class="knop stil klein">Later terugbellen</button><button class="knop stil klein">Geen gehoor</button><button class="knop stil klein">Afgewezen</button></div><div id="uitslag"></div>`;
@@ -534,7 +706,9 @@ const mensen = [
   { n:'Jesse', f:'Werver', sinds:'20 augustus 2026', dagen:37, don:164, gem:4.43, dag:9, rang:6, num:18, f1:null, trend:[4.8,4.7,4.6,4.4,4.5,4.2,4.1,3.9] },
   { n:'Mila', f:'Werver', sinds:'5 september 2026', dagen:29, don:139, gem:4.79, dag:8, rang:5, num:0, f1:null, trend:[4.1,4.4,4.6,4.5,4.9,5.0,4.8,5.1] },
 ];
-let gekozenMens = 0;
+let gekozenMens = 0, profTab = 'cijfers';
+const PUNT = { Thomas:['Korte gesprekken, altijd op tijd', 'Afsluiten bij twijfelaars'], Benthe:['Nieuwe mensen begeleiden', 'Taken uit handen geven'], Christiaan:['Mensen aanspreken voor recruitment', 'Constant blijven op werfdagen'], Sanne:['Leert snel, vraagt veel', 'Eerste zin van het gesprek'], Jesse:['Goede sfeer in het team', 'Energie vasthouden na de lunch'], Mila:['Rustig en duidelijk', 'Meer mensen aanspreken'] };
+const NOTITIES = { Thomas:[['Douwe · 2 december', 'Wil doorgroeien naar teamleider. In januari samen een plan maken.']], Benthe:[['Douwe · 20 november', 'Stopt mogelijk in de zomer vanwege stage. Tijdig een opvolger opleiden.']], Christiaan:[['Douwe · 28 november', 'Liever meer recruitmentdagen dan werfdagen.']], Sanne:[['Benthe · 13 december', 'Eerste weken gaan goed. Complimenten gegeven na zaterdag.']], Jesse:[['Douwe · 9 december', 'Druk met tentamens tot half januari. Rustig aan met extra dagen.']], Mila:[['Douwe · 15 november', 'Wil graag vaker met Benthe werken.']] };
 function tekenPersoneel(wie) {
   gekozenMens = wie;
   $('#ptabel').innerHTML = '<tr><th>Naam</th><th class="smal">Functie</th><th class="r">Donateurs</th><th class="r">Gem.</th></tr>' + mensen.map((m, i) => `<tr class="klik ${i === wie ? 'gekozen' : ''}" data-i="${i}"><td><span class="naam">${av(m.n)}${m.n}</span></td><td class="smal">${m.f}</td><td class="r">${m.don}</td><td class="r">${komma(m.gem, 2)}</td></tr>`).join('');
@@ -543,9 +717,22 @@ function tekenPersoneel(wie) {
   const stappen = ['Nummers geworven','Bereikt','Sollicitatie ingepland','Verschenen','Aangenomen','Gestart','Nog actief'];
   $('#profiel').innerHTML = `<div style="display:flex;gap:14px;align-items:center">${av(m.n, 1)}<div><h2 style="font-size:21px;margin:0">${m.n}</h2><p class="waarom">${m.f} · in dienst sinds ${m.sinds} · salesranking nummer ${m.rang}</p></div></div>
     <div class="rij" style="grid-template-columns:repeat(4,1fr);margin:14px 0 6px"><div><div class="label">Werkdagen</div><div class="getal">${m.dagen}</div></div><div><div class="label">Donateurs</div><div class="getal">${m.don}</div></div><div><div class="label">Gemiddeld</div><div class="getal">${komma(m.gem, 2)}</div></div><div><div class="label">Dagrecord</div><div class="getal">${m.dag}</div></div></div>
-    <div class="kop3">Gemiddelde per werfdag, laatste 8 weken</div>${lijn(m.trend)}
+    <div class="tabs" id="ptabs" style="margin-top:10px"><button data-pt="cijfers">Cijfers</button><button data-pt="tijdlijn">Tijdlijn</button><button data-pt="notities">Notities</button></div>
+    ` + (profTab === 'tijdlijn' ? `<p><span class="label">Sterk in</span><br>${PUNT[m.n][0]}</p><p style="margin-top:8px"><span class="label">Kan beter</span><br>${PUNT[m.n][1]}</p>
+      <div class="tl"><p>In dienst gekomen<small>${m.sinds}</small></p>${m.n === 'Sanne' ? '<p>Evaluatiegesprek na 30 dagen<small>staat op de to-do van vandaag</small></p>' : '<p>Evaluatiegesprek gevoerd<small>30 dagen na de start</small></p>'}${m.don >= 100 ? '<p>Club 100 behaald</p>' : ''}${m.don >= 500 ? '<p>Club 500 behaald</p>' : ''}<p>Dagrecord: ${m.dag} donateurs</p>${daalt ? '<p>Coaching overwegen<small>door de app klaargezet</small></p>' : ''}</div>`
+    : profTab === 'notities' ? `<div class="melding let">Alleen zichtbaar voor managers. De medewerker ziet dit niet.</div>${NOTITIES[m.n].map(x => `<p style="padding:7px 0;border-bottom:1px solid var(--lijn)">${x[1]}<small style="display:block;color:var(--dof)">${x[0]}</small></p>`).join('')}
+      <textarea id="nTekst" placeholder="Notitie toevoegen"></textarea><button class="knop klein" id="nBewaar" style="margin-top:8px">Bewaren</button>`
+    : `<div class="kop3" style="margin-top:0">Gemiddelde per werfdag, laatste 8 weken</div>${lijn(m.trend)}
     ${daalt ? '<div class="melding let"><b>Gemiddelde loopt terug.</b> De app zet "Coaching overwegen" op de to-do.</div>' : ''}
-    ${m.f1 ? `<div class="kop3">Recruitmentfunnel</div><div class="funnel" style="margin-top:8px">${m.f1.map((a, i) => `<div style="width:${45 + 55 * a / m.f1[0]}%"><span>${stappen[i]}</span><span>${a}</span></div>${i < 6 ? `<small>${Math.round(100 * m.f1[i + 1] / a)}% door</small>` : ''}`).join('')}</div><p class="waarom" style="margin-top:8px">Behoud van aangeleverd personeel: ${Math.round(100 * m.f1[6] / m.f1[5])}%</p>` : `<div class="kop3">Recruitment</div><p class="waarom">${m.num ? m.num + ' nummers geworven, nog te weinig voor een funnel.' : 'Nog geen recruitmentdagen. Dit tonen we als onbekend, niet als nul.'}</p>`}`;
+    ${m.f1 ? `<div class="kop3">Recruitmentfunnel</div><div class="funnel" style="margin-top:8px">${m.f1.map((a, i) => `<div style="width:${45 + 55 * a / m.f1[0]}%"><span>${stappen[i]}</span><span>${a}</span></div>${i < 6 ? `<small>${Math.round(100 * m.f1[i + 1] / a)}% door</small>` : ''}`).join('')}</div><p class="waarom" style="margin-top:8px">Behoud van aangeleverd personeel: ${Math.round(100 * m.f1[6] / m.f1[5])}%</p>` : `<div class="kop3">Recruitment</div><p class="waarom">${m.num ? m.num + ' nummers geworven, nog te weinig voor een funnel.' : 'Nog geen recruitmentdagen. Dit tonen we als onbekend, niet als nul.'}</p>`}`);
+  $$('#ptabs button').forEach(b => { b.classList.toggle('aan', b.dataset.pt === profTab); b.onclick = () => { profTab = b.dataset.pt; tekenPersoneel(wie); }; });
+  if ($('#nBewaar')) $('#nBewaar').onclick = () => { const t = $('#nTekst').value.trim(); if (t) { NOTITIES[m.n].unshift(['Douwe · vandaag', t]); tekenPersoneel(wie); } };
+}
+function tekenVergelijk() {
+  const a = mensen[+$('#vgA').value], b = mensen[+$('#vgB').value];
+  const rijen = [['Werkdagen', m => m.dagen, 0], ['Donateurs', m => m.don, 0], ['Gemiddelde per werfdag', m => m.dagen >= 10 ? m.gem : null, 2], ['Dagrecord', m => m.dag, 0], ['Nummers geworven', m => m.num || null, 0]];
+  const cel = (x, y, n) => x == null ? '<td class="r nee2">onbekend</td>' : `<td class="r" style="${y != null && x > y ? 'font-weight:800;color:var(--nadruk)' : ''}">${n ? komma(x, n) : x}</td>`;
+  $('#vgTabel').innerHTML = `<tr><th></th><th class="r">${a.n}</th><th class="r">${b.n}</th></tr>` + rijen.map(([l, f, n]) => `<tr><td>${l}</td>${cel(f(a), f(b), n)}${cel(f(b), f(a), n)}</tr>`).join('');
 }
 
 /* ---------- recruitment ---------- */
@@ -635,6 +822,7 @@ function tekenPlan() {
 
 /* ---------- rankings en tv ---------- */
 const SALES = [['Thomas', 38], ['Benthe', 34], ['Christiaan', 29], ['Mila', 24], ['Jesse', 22]];
+const PERIODE = { week:SALES, maand:[['Benthe', 71], ['Thomas', 68], ['Christiaan', 57], ['Mila', 49], ['Jesse', 41]], kwartaal:[['Benthe', 233], ['Thomas', 221], ['Christiaan', 187], ['Mila', 118], ['Jesse', 96]], jaar:[['Benthe', 548], ['Thomas', 326], ['Christiaan', 301], ['Jesse', 164], ['Mila', 139]] };
 function podium(el, rijen) { const max = rijen[0][1]; $(el).innerHTML = rijen.map((r, i) => `<div class="podium"><div class="plek">${i + 1}</div>${av(r[0])}<div style="width:92px;font-weight:800;white-space:nowrap">${r[0]}</div><div class="staaf"><i style="width:${100 * r[1] / max}%"></i></div><div style="width:30px" class="r"><b>${r[1]}</b></div></div>`).join(''); }
 $('#tvknop').onclick = () => { $('#tvlijst').innerHTML = SALES.map((r, i) => `<div class="tvr"><span>${i + 1}</span><span>${r[0]}</span><span>${r[1]}</span></div>`).join(''); $('#tv').classList.add('aan'); };
 $('#tvdicht').onclick = () => $('#tv').classList.remove('aan');
@@ -696,8 +884,49 @@ function tekenToploc() {
   $$('#toploc [data-w]').forEach(d => d.onclick = () => { toon('locaties'); setTimeout(() => kies(+d.dataset.w), 150); });
 }
 
+/* ---------- tabbladen ---------- */
+$$('section > .tabs').forEach(t => { const ps = [...t.parentElement.children].filter(x => x.classList.contains('paneel')), bs = [...t.children];
+  bs.forEach((b, i) => b.onclick = () => { bs.forEach((x, j) => x.classList.toggle('aan', i === j)); ps.forEach((x, j) => x.classList.toggle('aan', i === j)); }); });
+function eersteTab(naam) { const t = document.querySelector('#' + naam + ' > .tabs'); if (t) t.children[0].click(); }
+
+/* ---------- inbox en sjablonen ---------- */
+const GESPREKKEN = [
+  { n:'Jesse', rol:'medewerker', stand:['hoog', 'ongelezen'], b:[['zij', 'Hoi, ik kan zaterdag toch niet. Tentamen verzet, sorry!', '08:52']], actie:'De app herkent een afmelding en zet "Vervanging zoeken voor zaterdag" op de to-do.' },
+  { n:'Lisa', rol:'kandidaat', stand:['hoog', 'ongelezen'], b:[['wij', 'Hey Lisa! Nog een paar dagen voordat je bij ons begint. Heb je er al een beetje zin in?', 'gisteren'], ['zij', 'Jaa, heel veel zin in! Tot zaterdag', '09:03']], actie:'Laatste contact staat weer op vandaag. De taak op de to-do is afgerond.' },
+  { n:'Noor', rol:'kandidaat', stand:['normaal', 'wacht op antwoord'], b:[['wij', 'Hoi Noor, welke dag past jou voor je eerste dag?', '10 december']], actie:'Al 4 dagen geen antwoord. Een herinnering staat klaar ter goedkeuring.' },
+  { n:'Mila', rol:'medewerker', stand:['laag', 'afgehandeld'], b:[['zij', 'Woensdag en vrijdag kan ik werven', 'zondag'], ['wij', 'Top, je staat erin voor woensdag en vrijdag.', 'zondag']], actie:'Beschikbaarheid staat in de planning.' },
+  { n:'Ruben', rol:'kandidaat', stand:['hoog', 'niet afgeleverd'], b:[['wij', 'Hoi Ruben, je sollicitatie staat op donderdag 15:00.', 'vrijdag']], actie:'Het nummer klopt niet. De app vraagt het juiste nummer op bij de recruiter.' },
+];
+function tekenInbox(wie) {
+  $('#inbox').innerHTML = '<h2>Gesprekken</h2>' + GESPREKKEN.map((g, i) => `<div class="gesprek ${i === wie ? 'gekozen' : ''}" data-i="${i}"><div style="display:flex;justify-content:space-between;gap:8px"><span class="naam">${av(g.n)}<span class="bn">${g.n}</span></span><span class="chip ${g.stand[0]}">${g.stand[1]}</span></div><div class="waarom" style="margin:3px 0 0 39px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.b[g.b.length - 1][1]}</div></div>`).join('');
+  $$('#inbox .gesprek').forEach(d => d.onclick = () => tekenInbox(+d.dataset.i));
+  const g = GESPREKKEN[wie];
+  $('#draad').innerHTML = `<h2>${g.n}</h2><p class="waarom">Gekoppeld aan ${g.rol} ${g.n}, via het telefoonnummer</p><div class="chat" style="height:auto;min-height:150px;margin-top:10px">${g.b.map(x => `<div class="b ${x[0]}">${x[1]}<small>${x[2]}</small></div>`).join('')}</div><div class="melding let">${g.actie}</div>`;
+}
+const SJABLONEN = [['Beschikbaarheid opvragen', 'WhatsApp', 'zondag 10:00', 0], ['Herinnering beschikbaarheid', 'WhatsApp', 'zondag 14:00, 17:00 en 19:30', 0], ['Bevestiging sollicitatie', 'WhatsApp en e-mail', 'direct na het inplannen', 0], ['Persoonlijk appje nieuwe starter', 'WhatsApp', 'na 3 dagen stilte', 1], ['Felicitatie bij een record', 'WhatsApp', 'bij een nieuw record', 1], ['Locatieaanvraag', 'E-mail', 'vanuit de bellijst', 2]];
+$('#sjablonen').innerHTML = '<tr><th>Bericht</th><th>Via</th><th class="smal">Wanneer</th><th class="r">Versturen</th></tr>' + SJABLONEN.map(s => `<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td class="smal">${s[2]}</td><td class="r"><select class="klein">${['Automatisch', 'Eerst goedkeuren', 'Handmatig'].map((o, i) => `<option ${i === s[3] ? 'selected' : ''}>${o}</option>`).join('')}</select></td></tr>`).join('');
+
+/* ---------- periode, posters, scenario's, targets, rechten ---------- */
+$('#periode').onchange = e => podium('#sales', PERIODE[e.target.value]);
+$$('#pKies button').forEach(b => b.onclick = () => { $$('#pKies button').forEach(x => x.classList.toggle('aan', x === b)); $('#pGetal').textContent = b.dataset.g; $('#pTitel').textContent = b.dataset.t; $('#pOnder').textContent = b.dataset.o; });
+function tekenScenario() {
+  const aan = k => $(`#scen [data-s=${k}]`).checked; let dagen = 142 / 5.2, gem = aan('gem') ? 5.8 : 5.2;
+  if (aan('recr')) dagen += 10; if (aan('uit')) dagen += 2; if (aan('dag')) dagen *= 1.25;
+  const n = Math.round(dagen * gem), plek = VEST.filter(v => v[0] !== 'Leeuwarden' && v[1] > n).length + 1;
+  $('#scGetal').textContent = n; $('#scBalk').style.width = Math.min(100, n / 2) + '%';
+  $('#scTekst').innerHTML = n === 142 ? 'Zonder veranderingen blijft Leeuwarden rond de 142 en op de 4e plek.' : `<b>${n >= 200 ? 'Target gehaald.' : 'Nog ' + (200 - n) + ' onder het target.'}</b> Met de cijfers van nu staat Leeuwarden dan ${RANG[plek]} tussen de vestigingen.`;
+}
+$$('#scen input').forEach(i => i.onchange = tekenScenario);
+$('#alletargets').innerHTML = '<tr><th>Target</th><th class="smal">Periode</th><th class="r">Nu</th><th class="r">Doel</th><th style="width:26%"></th></tr>' + [['Donateurs', 'week', 142, 200], ['Gemiddelde per werfdag', 'week', 5.2, 5.5], ['Nummers recruitment', 'week', 64, 90], ['Locaties op zaterdag', 'week', 5, 8], ['Starters', 'maand', 5, 8], ['Behoud na 30 dagen', 'kwartaal', 72, 75, '%'], ['Actieve medewerkers', 'kwartaal', 30, 35]]
+  .map(t => `<tr><td><b>${t[0]}</b></td><td class="smal">${t[1]}</td><td class="r">${String(t[2]).replace('.', ',')}${t[4] || ''}</td><td class="r">${String(t[3]).replace('.', ',')}${t[4] || ''}</td><td><div class="balk" style="margin:0"><i style="width:${Math.min(100, 100 * t[2] / t[3])}%;${t[2] / t[3] < .75 ? 'background:var(--oranje)' : ''}"></i></div></td></tr>`).join('');
+const J = '<span class="ja">ja</span>', N = '<span class="nee2">nee</span>', LZ = 'alleen lezen', E = 'alleen eigen';
+$('#rechten').innerHTML = '<tr><th></th><th>Manager</th><th>Teamleider</th><th>Recruiter</th><th>Medewerker</th></tr>' + [['Dashboard en to-do', J, J, N, N], ['Locaties en bellijst', J, J, LZ, N], ['Cijfers van iedereen', J, J, LZ, E], ['Vertrouwelijke notities', J, N, N, N], ['Planning wijzigen', J, J, N, N], ['Kandidaten en onboarding', J, J, J, N], ['Berichten goedkeuren', J, J, N, N], ['Targets en instellingen', J, N, N, N]]
+  .map(x => `<tr><td><b>${x[0]}</b></td>${x.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+$('#vgA').innerHTML = $('#vgB').innerHTML = mensen.map((m, i) => `<option value="${i}">${m.n}</option>`).join(''); $('#vgB').value = 1;
+$('#vgA').onchange = $('#vgB').onchange = tekenVergelijk;
+
 /* ---------- start ---------- */
-tekenStand('week'); tekenToploc(); tekenTaken(); tekenPersoneel(0); tekenKandidaten(0); resetChat(); tekenPlan(); reken(); tekenTelefoon();
+tekenStand('week'); tekenToploc(); tekenInbox(0); tekenScenario(); tekenVergelijk(); tekenTaken(); tekenPersoneel(0); tekenKandidaten(0); resetChat(); tekenPlan(); reken(); tekenTelefoon();
 podium('#sales', SALES);
 podium('#recr', [['Christiaan', 41], ['Benthe', 27], ['Thomas', 19], ['Jesse', 8]]);
 podium('#battle', [['Team Geel', 96], ['Team Zwart', 88], ['Team Wit', 71]]);
