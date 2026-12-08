@@ -130,6 +130,7 @@
   .tl { border-left:2px solid var(--lijn); margin:10px 0 0 6px; padding-left:14px; } .tl p { position:relative; padding:5px 0; } .tl p::before { content:""; position:absolute; left:-20px; top:11px; width:10px; height:10px; border-radius:50%; background:var(--geel); } .tl small { display:block; color:var(--dof); }
   .gesprek { padding:10px 0; border-bottom:1px solid var(--lijn); cursor:pointer; } .gesprek:last-child { border-bottom:none; } .gesprek.gekozen .bn, .gesprek:hover .bn { color:var(--nadruk); }
   .poster { background:hsl(220 19% 13%); color:#fff; border-radius:10px; padding:28px 24px; aspect-ratio:4/5; max-width:320px; display:flex; flex-direction:column; }
+  .postrij { grid-template-columns:320px 1fr; align-items:start; }
   .poster img { height:22px; width:auto; align-self:flex-start; } .poster .pg { font-size:110px; font-weight:900; color:#f7d711; line-height:1; margin-top:auto; font-variation-settings:"wdth" 115; } .poster .pt { font-size:24px; font-weight:800; font-variation-settings:"wdth" 115; } .poster .po { color:#a9afc3; margin-top:4px; }
   label.vinkje { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--lijn); cursor:pointer; } label.vinkje input { width:18px; height:18px; accent-color:#e0b800; margin-top:2px; flex:none; }
   .ja { color:var(--t-groen); font-weight:800; } .nee2 { color:var(--dof); }
@@ -164,7 +165,7 @@
   #tv button { position:absolute; top:3vh; right:3vw; background:#222; color:#fff; padding:8px 14px; border-radius:9px; font-weight:700; }
   @media (max-width:900px) { .app { grid-template-columns:1fr; align-content:start; } nav { position:sticky; top:0; z-index:500; height:auto; flex-direction:row; overflow:auto; gap:4px; padding:8px; border-right:none; border-bottom:1px solid var(--lijn); }
     nav .logo, nav .sub, nav .scheid { display:none; } nav button.m { white-space:nowrap; width:auto; margin:0; } nav .onderin { margin:0 0 0 6px; min-width:130px; }
-    .k3,.k2,.k22,.loc,.mw { grid-template-columns:1fr; } .plan { grid-template-columns:1fr 1fr; } main { padding:14px 14px 60px; } #kaartvak { height:340px; } h1 { font-size:23px; }
+    .k3,.k2,.k22,.loc,.mw,.postrij { grid-template-columns:1fr; } .plan { grid-template-columns:1fr 1fr; } main { padding:14px 14px 60px; } #kaartvak { height:340px; } h1 { font-size:23px; }
     .smal { display:none; } #tv .tvg { grid-template-columns:1fr; } .telefoon { border-width:0; border-radius:16px; padding:6px 2px; box-shadow:none; background:none; } .dag { min-height:0; } }
 </style>
 </head>
@@ -418,7 +419,7 @@
     </div>
   </div>
   <div class="paneel">
-    <div class="rij" style="grid-template-columns:auto 1fr;align-items:start">
+    <div class="rij postrij">
       <div class="poster"><img class="woordmerk" alt="Lemons" style="margin:0"><div class="pg" id="pGetal">12</div><div class="pt" id="pTitel">Nieuw dagrecord</div><div class="po" id="pOnder">Thomas · zaterdag 12 december</div></div>
       <div class="kaart"><h2>Poster maken</h2><p class="waarom">De app vult de poster zelf met het cijfer en de naam. Klaar voor de groepsapp of de tv.</p>
         <div class="kies" id="pKies" style="margin:10px 0"><button class="aan" data-g="12" data-t="Nieuw dagrecord" data-o="Thomas · zaterdag 12 december">Dagrecord</button><button data-g="38" data-t="Werver van de week" data-o="Thomas · week 51">Werver van de week</button><button data-g="500" data-t="Club 500" data-o="Benthe · 548 donateurs">Club 500</button></div>
