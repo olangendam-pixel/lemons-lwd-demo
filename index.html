@@ -504,7 +504,7 @@
       <tr><td><b>Locaties, alle vestigingen</b></td><td>alleen lezen</td><td>zondag 22:00</td><td class="r"><span class="chip normaal">2 rijen overgeslagen</span></td></tr>
       <tr><td><b>WhatsApp</b></td><td>versturen en ontvangen</td><td>nu</td><td class="r"><span class="chip laag">verbonden</span></td></tr>
       <tr><td><b>E-mail</b></td><td>bevestigingen en locatieaanvragen</td><td>nu</td><td class="r"><span class="chip laag">verbonden</span></td></tr>
-      <tr><td><b>Google Maps</b></td><td>openingstijden, telefoon, reistijd</td><td>vandaag 06:00</td><td class="r"><span class="chip laag">verbonden</span></td></tr></table>
+      <tr><td><b>Kaart (OpenStreetMap)</b></td><td>winkels, openingstijden, reistijd</td><td>vandaag 06:00</td><td class="r"><span class="chip laag">verbonden</span></td></tr></table>
       <details class="stil"><summary>Bekijk de 2 overgeslagen rijen</summary><p>Rij 214 · winkel zonder adres · tabblad Groningen</p><p>Rij 388 · datum niet leesbaar ("zat 3e") · tabblad Leeuwarden</p></details>
     </div>
   </div>
@@ -682,7 +682,7 @@ function tekenZij() {
     <h2 style="margin-top:12px;font-size:19px">${w.naam}</h2><span class="chip">${w.type}</span> <span class="ster">${'★'.repeat(w.sterren)}</span>
     <div class="melding ${w.status === 'rood' ? 'nee' : mag ? 'ok' : 'let'}">${w.status === 'rood' ? 'Geen toestemming. Niet opnieuw bellen.' : mag ? '<b>Mag weer bezocht worden.</b> ' + v.reden + '.' : '<b>Mag weer vanaf ' + nl(v.datum) + '.</b> ' + v.reden + '. Bellen om te reserveren mag wel.'}</div>
     ${w.type === 'Supermarkt' && w.status !== 'rood' ? `<div class="label">Bezoeken in 2026, alle vestigingen samen</div><div class="quota">${[0, 1, 2, 3].map(i => `<i class="${i < ditJaar ? 'vol' : ''}"></i>`).join('')}<span class="waarom" style="margin-left:6px">${ditJaar} van 4</span></div>` : ''}
-    <dl class="dossier"><dt>Contactpersoon</dt><dd>${w.contact}</dd><dt>Afspraak</dt><dd>${w.afspraak}</dd><dt>Van Google Maps</dt><dd>Open tot ${w.type === 'Supermarkt' ? ['21:00', '22:00', '20:00'][w.id % 3] : '18:00'} · 058 555 01 ${10 + w.id} · ${reistijd(w)} min rijden vanaf kantoor</dd></dl>
+    <dl class="dossier"><dt>Contactpersoon</dt><dd>${w.contact}</dd><dt>Afspraak</dt><dd>${w.afspraak}</dd><dt>Winkelgegevens</dt><dd>Open tot ${w.type === 'Supermarkt' ? ['21:00', '22:00', '20:00'][w.id % 3] : '18:00'} · 058 555 01 ${10 + w.id} · ${reistijd(w)} min rijden vanaf kantoor</dd></dl>
     ${w.tips.length ? `<div class="kop3">Ervaringen van wervers</div>${w.tips.map(t => `<p style="margin-top:5px"><b>${t[0]}:</b> ${t[1]}</p>`).join('')}` : ''}
     ${w.bezoeken.length ? `<div class="kop3">Bezoeken · ${tot} donateurs · gem. ${komma(w.gem)} per werver</div><table><tr><th>Datum</th><th>Vestiging</th><th class="r">Wervers</th><th class="r">Donateurs</th></tr>${w.bezoeken.map(b => `<tr><td>${nl(new Date(b[0]))}</td><td>${b[1]}</td><td class="r">${b[2]}</td><td class="r">${b[3]}</td></tr>`).join('')}</table>` : ''}
     <div class="kop3">Uitkomst van het gesprek</div><div class="knoppen" id="uitkomst" style="margin-top:6px"><button class="knop klein">Akkoord</button><button class="knop stil klein">Later terugbellen</button><button class="knop stil klein">Geen gehoor</button><button class="knop stil klein">Afgewezen</button></div><div id="uitslag"></div>`;
